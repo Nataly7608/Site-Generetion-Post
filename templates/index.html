@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор постов</title>
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ====== ОСНОВНОЙ КОНТЕЙНЕР ====== -->
+<div class="container">
+
+    <!-- Заголовок страницы -->
+    <header class="header">
+        <h1>✍️ Генератор постов</h1>
+        <p class="subtitle">Создай пост для соцсетей из карточки товара</p>
+    </header>
+
+    <!-- ====== ФОРМА ВВОДА ДАННЫХ ====== -->
+    <form id="productForm" class="card form-card">
+
+        <!-- Название товара -->
+        <div class="form-group">
+            <label for="name">Название товара</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Например: Беспроводные наушники Sony WH-1000XM5"
+            >
+        </div>
+
+        <!-- Описание товара — ОБЯЗАТЕЛЬНОЕ ПОЛЕ (со звёздочкой) -->
+        <div class="form-group">
+            <label for="description">
+                Описание товара <span class="required">*</span>
+            </label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Кратко опишите товар: его особенности, преимущества, для кого подходит"
+                rows="4"
+                required
+            ></textarea>
+        </div>
+
+        <!-- Цена или выгода -->
+        <div class="form-group">
+            <label for="price">Цена или выгода</label>
+            <input
+                type="text"
+                id="price"
+                name="price"
+                placeholder="Например: 12 990 ₽ или скидка 30%"
+            >
+        </div>
+
+        <!-- Выбор тона (настроения) поста -->
+        <div class="form-group">
+            <label>Тон поста</label>
+            <div class="tone-selector">
+                <!-- Каждая кнопка — вариант тона, data-tone хранит значение -->
+                <button type="button" class="tone-btn active" data-tone="expert">
+                    🎓 Экспертный
+                </button>
+                <button type="button" class="tone-btn" data-tone="friendly">
+                    😊 Дружелюбный
+                </button>
+                <button type="button" class="tone-btn" data-tone="short">
+                    ⚡ Короткий
+                </button>
+                <button type="button" class="tone-btn" data-tone="humor">
+                    😄 С юмором
+                </button>
+            </div>
+        </div>
+
+        <!-- Кнопка формирования поста -->
+        <button type="submit" class="btn-primary" id="generateBtn">
+            Сформировать пост
+        </button>
+
+        <!-- Сообщение об ошибке (скрыто по умолчанию) -->
+        <div id="errorMsg" class="error-message" style="display: none;"></div>
+
+    </form>
+
+    <!-- ====== БЛОК ГОТОВОГО ПОСТА ====== -->
+    <div id="postResult" class="card result-card" style="display: none;">
+
+        <div class="result-header">
+            <h2>✅ Готовый пост</h2>
+            <!-- Кнопка копирования -->
+            <button class="btn-copy" id="copyBtn">
+                📋 Скопировать пост
+            </button>
+        </div>
+
+        <!-- Сюда подставляется сгенерированный текст -->
+        <pre id="postContent" class="post-content"></pre>
+
+        <!-- Сообщение об успешном копировании (скрыто по умолчанию) -->
+        <div id="copyMsg" class="copy-message" style="display: none;">
+            Пост скопирован
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Подключаем клиентский скрипт -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
