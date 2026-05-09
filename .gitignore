@@ -1,0 +1,5 @@
+vk_config.json
+favorites.json
+scheduled.json
+__pycache__/
+*.pyc

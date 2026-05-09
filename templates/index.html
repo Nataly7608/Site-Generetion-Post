@@ -61,7 +61,6 @@
         <div class="form-group">
             <label>Тон поста</label>
             <div class="tone-selector">
-                <!-- Каждая кнопка — вариант тона, data-tone хранит значение -->
                 <button type="button" class="tone-btn active" data-tone="expert">
                     🎓 Экспертный
                 </button>
@@ -94,18 +93,67 @@
             <h2>✅ Готовый пост</h2>
             <!-- Кнопка копирования -->
             <button class="btn-copy" id="copyBtn">
-                📋 Скопировать пост
+                📋 Скопировать
+            </button>
+            <!-- Кнопка добавления в избранное -->
+            <button class="btn-copy btn-favorite" id="favoriteBtn">
+                ⭐ В избранное
             </button>
         </div>
 
         <!-- Сюда подставляется сгенерированный текст -->
         <pre id="postContent" class="post-content"></pre>
 
-        <!-- Сообщение об успешном копировании (скрыто по умолчанию) -->
+        <!-- Сообщение об успешном копировании -->
         <div id="copyMsg" class="copy-message" style="display: none;">
             Пост скопирован
         </div>
 
+        <!-- Сообщение о добавлении в избранное -->
+        <div id="favoriteMsg" class="favorite-message" style="display: none;">
+            Пост добавлен в избранное ⭐
+        </div>
+
+        <!-- ====== БЛОК ПУБЛИКАЦИИ (появляется ПОД постом) ====== -->
+        <div class="publish-section" id="publishSection">
+
+            <!-- Кнопка "Опубликовать сейчас" -->
+            <button class="btn-vk-now" id="publishNowBtn">
+                🚀 Опубликовать сейчас
+            </button>
+
+            <!-- Переключатель отложенной публикации -->
+            <div class="schedule-toggle">
+                <span>Или опубликовать позже:</span>
+                <input type="datetime-local" id="scheduleTime" class="schedule-input">
+                <button class="btn-vk-schedule" id="scheduleBtn">
+                    ⏰ Отложить публикацию
+                </button>
+            </div>
+
+            <!-- Сообщение о публикации -->
+            <div id="publishMsg" class="publish-message" style="display: none;"></div>
+
+        </div>
+
+    </div>
+
+    <!-- ====== БЛОК ИЗБРАННОГО ====== -->
+    <div class="card favorites-card" id="favoritesCard" style="display: none;">
+        <div class="result-header">
+            <h2>⭐ Избранное</h2>
+            <button class="btn-copy" id="refreshFavoritesBtn">🔄 Обновить</button>
+        </div>
+        <div id="favoritesList" class="favorites-list"></div>
+    </div>
+
+    <!-- ====== БЛОК ОТЛОЖЕННЫХ ПОСТОВ ====== -->
+    <div class="card scheduled-card" id="scheduledCard" style="display: none;">
+        <div class="result-header">
+            <h2>⏰ Отложенные посты</h2>
+            <button class="btn-copy" id="refreshScheduledBtn">🔄 Обновить</button>
+        </div>
+        <div id="scheduledList" class="scheduled-list"></div>
     </div>
 
 </div>

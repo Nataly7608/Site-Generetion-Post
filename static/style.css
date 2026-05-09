@@ -62,7 +62,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* Красная звёздочка для обязательных полей */
 .required {
     color: #e74c3c;
     font-weight: bold;
@@ -93,7 +92,7 @@ textarea::placeholder {
     color: #aaa;
 }
 
-/* --- Селектор тона (кнопки-переключатели) --- */
+/* --- Селектор тона --- */
 .tone-selector {
     display: flex;
     gap: 10px;
@@ -119,7 +118,6 @@ textarea::placeholder {
     color: #667eea;
 }
 
-/* Активная кнопка тона — выделена цветом */
 .tone-btn.active {
     background: #667eea;
     border-color: #667eea;
@@ -169,7 +167,7 @@ textarea::placeholder {
     align-items: center;
     margin-bottom: 16px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
 }
 
 .result-header h2 {
@@ -179,11 +177,11 @@ textarea::placeholder {
 
 /* --- Кнопка копирования --- */
 .btn-copy {
-    padding: 10px 20px;
+    padding: 10px 16px;
     background: #f0f0f0;
     border: none;
     border-radius: 8px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-family: inherit;
     cursor: pointer;
     transition: background 0.2s;
@@ -194,21 +192,30 @@ textarea::placeholder {
     background: #e0e0e0;
 }
 
+/* Кнопка избранного — жёлтый оттенок */
+.btn-favorite {
+    background: #fff3cd;
+}
+
+.btn-favorite:hover {
+    background: #ffeaa7;
+}
+
 /* --- Содержимое поста --- */
 .post-content {
     background: #f9f9fb;
     border: 1px solid #e8e8ee;
     border-radius: 10px;
     padding: 20px;
-    white-space: pre-wrap;       /* сохраняет переносы строк */
-    word-wrap: break-word;       /* переносит длинные слова */
-    font-family: inherit;        /* используем тот же шрифт */
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: inherit;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #333;
 }
 
-/* --- Сообщение "Пост скопирован" --- */
+/* --- Сообщения --- */
 .copy-message {
     margin-top: 12px;
     padding: 10px 16px;
@@ -221,7 +228,227 @@ textarea::placeholder {
     animation: fadeIn 0.3s ease;
 }
 
-/* Анимация появления */
+.favorite-message {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    color: #856404;
+    text-align: center;
+    font-size: 0.95rem;
+    animation: fadeIn 0.3s ease;
+}
+
+/* --- БЛОК ПУБЛИКАЦИИ --- */
+.publish-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px dashed #e0e0e0;
+}
+
+/* Кнопка "Опубликовать сейчас" — синий цвет ВК */
+.btn-vk-now {
+    width: 100%;
+    padding: 14px;
+    background: #0077ff;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-bottom: 16px;
+}
+
+.btn-vk-now:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 119, 255, 0.4);
+}
+
+.btn-vk-now:disabled {
+    background: #99c1ff;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Блок отложенной публикации */
+.schedule-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.schedule-toggle span {
+    font-size: 0.9rem;
+    color: #555;
+    white-space: nowrap;
+}
+
+.schedule-input {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    flex: 1;
+    min-width: 180px;
+}
+
+.schedule-input:focus {
+    outline: none;
+    border-color: #0077ff;
+    box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+}
+
+.btn-vk-schedule {
+    padding: 10px 16px;
+    background: #6c5ce7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-vk-schedule:hover {
+    background: #5a4bd1;
+}
+
+.btn-vk-schedule:disabled {
+    background: #b3a8e8;
+    cursor: not-allowed;
+}
+
+/* Сообщение о публикации */
+.publish-message {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.publish-message.success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.publish-message.error {
+    background: #fde8e8;
+    border: 1px solid #f5c6c6;
+    color: #c0392b;
+}
+
+/* ============================================================
+   БЛОКИ ИЗБРАННОГО И ОТЛОЖЕННЫХ ПОСТОВ
+   ============================================================ */
+
+.favorites-list,
+.scheduled-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Элемент в списках */
+.favorite-item,
+.scheduled-item {
+    background: #f9f9fb;
+    border: 1px solid #e8e8ee;
+    border-radius: 10px;
+    padding: 16px;
+    transition: box-shadow 0.2s;
+}
+
+.favorite-item:hover,
+.scheduled-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.post-preview {
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #444;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.item-meta {
+    font-size: 0.8rem;
+    color: #999;
+    margin-left: auto;
+}
+
+.item-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.status-scheduled {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-published {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-failed {
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+/* Маленькие кнопки */
+.btn-small {
+    padding: 6px 12px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-small:hover {
+    background: #e0e0e0;
+}
+
+.btn-danger {
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+.btn-danger:hover {
+    background: #f5c6c6;
+}
+
+/* --- Анимация появления --- */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-4px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -244,5 +471,23 @@ textarea::placeholder {
     .result-header {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .schedule-toggle {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .schedule-input {
+        min-width: 100%;
+    }
+
+    .item-meta {
+        margin-left: 0;
+    }
+
+    .item-actions {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
